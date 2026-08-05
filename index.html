@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitHer — Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="logo">FitHer</h1>
+    <nav class="app-nav">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="log.html" class="nav-link">Log</a>
+      <a href="progress.html" class="nav-link">Progress</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="goal-picker" class="card-section">
+      <h2>What's your goal?</h2>
+      <p class="subtitle">Pick a focus and we'll suggest a beginner routine.</p>
+
+      <div class="goal-grid" id="goal-grid">
+        <!-- goal cards are rendered here by js/app.js -->
+      </div>
+    </section>
+
+    <section id="cycle-section" class="card-section">
+      <h2>Cycle tracking</h2>
+      <p class="subtitle">Optional — get workout suggestions that flex with your cycle. Fully skippable, and you can turn it off anytime.</p>
+
+      <form id="cycle-setup-form">
+        <div class="form-row">
+          <label for="period-start-input">First day of your last period</label>
+          <input type="date" id="period-start-input" />
+        </div>
+        <div class="form-row">
+          <label for="cycle-length-input">Typical cycle length (days)</label>
+          <input type="number" id="cycle-length-input" min="21" max="45" value="28" />
+        </div>
+        <div class="routine-actions">
+          <button type="submit" class="btn-primary">Save</button>
+          <button type="button" id="skip-cycle-btn" class="btn-secondary">Skip for now</button>
+        </div>
+      </form>
+
+      <div id="cycle-phase-display" class="hidden">
+        <div class="phase-banner">
+          <div class="phase-name" id="phase-name"></div>
+          <p class="phase-energy-line" id="phase-energy-line"></p>
+        </div>
+        <div class="routine-actions">
+          <button type="button" id="edit-cycle-btn" class="btn-secondary">Edit dates</button>
+          <button type="button" id="turn-off-cycle-btn" class="btn-secondary">Turn off</button>
+        </div>
+      </div>
+
+      <p id="cycle-skipped-note" class="subtitle hidden">
+        Cycle tracking skipped. <a href="#" id="reopen-cycle-link">Set it up anytime</a>.
+      </p>
+
+      <p class="disclaimer">
+        This is general guidance based on average cycle patterns — not medical advice. Everyone's body and cycle are different, so treat this as a gentle nudge, not a rule.
+      </p>
+    </section>
+
+    <section id="routine-preview" class="card-section hidden">
+      <h2 id="routine-title"></h2>
+      <p id="routine-description" class="subtitle"></p>
+
+      <div id="phase-note" class="phase-note hidden"></div>
+
+      <ul class="exercise-list" id="exercise-list">
+        <!-- exercises rendered here -->
+      </ul>
+
+      <div class="weight-field">
+        <label for="weight-input">Your weight (kg)</label>
+        <p class="subtitle">Used to estimate calories burned when you log workouts.</p>
+        <input type="number" id="weight-input" min="1" step="0.1" placeholder="e.g. 65" />
+      </div>
+
+      <div class="routine-actions">
+        <a href="log.html" id="log-workout-link" class="btn-primary">Log a workout</a>
+        <button id="change-goal-btn" class="btn-secondary">Change goal</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/routines.js"></script>
+  <script src="js/cycle.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

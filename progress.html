@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitHer — Progress</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="logo logo-link">FitHer</a>
+    <nav class="app-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="log.html" class="nav-link">Log</a>
+      <a href="progress.html" class="nav-link active">Progress</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card-section">
+      <h2>Your progress</h2>
+      <div class="stat-grid">
+        <div class="stat-tile">
+          <div class="stat-value" id="streak-value">0</div>
+          <div class="stat-label">day streak 🔥</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-value" id="week-value">0</div>
+          <div class="stat-label">days trained this week</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <h2>Last 14 days</h2>
+      <div id="activity-chart"></div>
+    </section>
+
+    <section class="card-section">
+      <h2>This week's workouts</h2>
+      <ul class="exercise-list" id="week-list"></ul>
+      <p class="subtitle hidden" id="week-empty-state">No workouts logged this week yet — <a href="log.html">log one now</a>.</p>
+    </section>
+
+    <section class="card-section">
+      <h2>Backup your data</h2>
+      <p class="subtitle">Export your data as a file, or import a previous export. Useful if you clear your browser or switch phones.</p>
+      <div class="routine-actions">
+        <button type="button" id="export-btn" class="btn-primary">Export data</button>
+        <button type="button" id="import-btn" class="btn-secondary">Import data</button>
+        <input type="file" id="import-file-input" accept="application/json" class="hidden" />
+      </div>
+      <p id="backup-status" class="subtitle hidden"></p>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/routines.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/backup.js"></script>
+</body>
+</html>

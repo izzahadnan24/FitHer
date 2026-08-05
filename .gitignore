@@ -1,0 +1,7 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Claude Code local settings (machine-specific, not for sharing)
+.claude/settings.local.json

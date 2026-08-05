@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitHer — Log Workout</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a href="index.html" class="logo logo-link">FitHer</a>
+    <nav class="app-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="log.html" class="nav-link active">Log</a>
+      <a href="progress.html" class="nav-link">Progress</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="no-weight-notice" class="notice hidden">
+      Set your weight on the <a href="index.html">home page</a> first so we can estimate calories burned.
+    </div>
+
+    <section class="card-section">
+      <h2>Log a workout</h2>
+      <p class="subtitle">Pick an exercise and fill in what you did.</p>
+
+      <form id="log-form">
+        <div class="form-row">
+          <label for="exercise-select">Exercise</label>
+          <select id="exercise-select"></select>
+        </div>
+
+        <div id="dynamic-fields"></div>
+
+        <div class="calorie-preview" id="calorie-preview">~0 kcal</div>
+
+        <button type="submit" class="btn-primary">Add workout</button>
+      </form>
+    </section>
+
+    <section class="card-section">
+      <h2>Today's workouts</h2>
+      <ul class="exercise-list" id="today-list"></ul>
+      <p class="subtitle hidden" id="empty-state">Nothing logged yet today — add your first workout above.</p>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/routines.js"></script>
+  <script src="js/log.js"></script>
+</body>
+</html>
